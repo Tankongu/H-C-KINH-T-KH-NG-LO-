@@ -14,27 +14,61 @@
 .slide{position:absolute;inset:0;padding:clamp(24px,5vw,76px) clamp(24px,7vw,112px) 48px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(36px) scale(.99);transition:opacity .38s ease,transform .48s cubic-bezier(.2,.7,.2,1),visibility .38s;overflow:auto;overscroll-behavior:contain;cursor:default}
 .slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1);z-index:2}
 .slide.exit-left{transform:translateX(-36px) scale(.99)}
-/* Chuyển slide mềm hơn: trượt, thu phóng nhẹ và làm nét dần */
-.slide{filter:blur(6px);transition:opacity .42s ease,transform .58s cubic-bezier(.2,.75,.25,1),filter .5s ease,visibility .42s}
-.slide.active{filter:blur(0)}
-.slide.enter-from-right{transform:translateX(72px) scale(.965);filter:blur(9px)}
-.slide.enter-from-left{transform:translateX(-72px) scale(.965);filter:blur(9px)}
-.slide.exit-right{transform:translateX(72px) scale(.965);filter:blur(8px);opacity:0}
-.slide.exit-left{transform:translateX(-72px) scale(.965);filter:blur(8px);opacity:0}
-/* Số liệu bật nhẹ và hiện dần khi slide xuất hiện */
+/* Chuyển slide tinh gọn: fade kết hợp trượt rất nhẹ, không blur hay zoom */
+.slide{filter:none;transition:opacity .32s ease,transform .38s cubic-bezier(.22,.68,.2,1),visibility .32s}
+.slide.active{filter:none}
+.slide.enter-from-right{transform:translateX(24px)}
+.slide.enter-from-left{transform:translateX(-24px)}
+.slide.exit-right{transform:translateX(16px);opacity:0}
+.slide.exit-left{transform:translateX(-16px);opacity:0}
+
+/* Nội dung xuất hiện theo nhịp, nhẹ nhàng và đồng bộ */
+@keyframes contentRise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.slide.active .kicker{animation:contentRise .42s .04s both}
+.slide.active h1,.slide.active h2{animation:contentRise .5s .09s both}
+.slide.active .lead,.slide.active>.quote{animation:contentRise .48s .16s both}
+.slide.active .grid2>.card,.slide.active .grid3>.card,.slide.active .grid4>.card{
+  animation:contentRise .48s both;
+}
+.slide.active .grid2>.card:nth-child(1),.slide.active .grid3>.card:nth-child(1),.slide.active .grid4>.card:nth-child(1){animation-delay:.16s}
+.slide.active .grid2>.card:nth-child(2),.slide.active .grid3>.card:nth-child(2),.slide.active .grid4>.card:nth-child(2){animation-delay:.24s}
+.slide.active .grid3>.card:nth-child(3),.slide.active .grid4>.card:nth-child(3){animation-delay:.32s}
+.slide.active .grid4>.card:nth-child(4){animation-delay:.4s}
+.slide.active .flow span{animation:contentRise .42s both}
+.slide.active .flow span:nth-of-type(1){animation-delay:.18s}
+.slide.active .flow span:nth-of-type(2){animation-delay:.27s}
+.slide.active .flow span:nth-of-type(3){animation-delay:.36s}
+.slide.active .flow span:nth-of-type(4){animation-delay:.45s}
+.slide.active .visual-card{animation:contentRise .55s .22s both}
+.slide.active .visual-card:nth-child(2){animation-delay:.32s}
+
+/* Con số nổi bật xuất hiện theo kiểu đếm-nảy nhẹ */
 @keyframes numberReveal{
-  0%{opacity:0;transform:translateY(22px) scale(.88);filter:blur(5px)}
-  65%{opacity:1;transform:translateY(-3px) scale(1.035);filter:blur(0)}
+  0%{opacity:0;transform:translateY(13px) scale(.94)}
+  75%{opacity:1;transform:translateY(-2px) scale(1.015)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
 .slide.active .big-number,.slide.active .amount{
-  animation:numberReveal .72s cubic-bezier(.2,.8,.25,1) both;
+  animation:numberReveal .58s .18s cubic-bezier(.2,.8,.25,1) both;
 }
-.slide.active .grid2 .card:nth-child(2) .big-number{animation-delay:.12s}
-.slide.active .grid3 .card:nth-child(2) .big-number{animation-delay:.1s}
-.slide.active .grid3 .card:nth-child(3) .big-number{animation-delay:.2s}
-.slide.active .money-panel .amount{animation-delay:.08s}
+.slide.active .grid2 .card:nth-child(2) .big-number{animation-delay:.28s}
+.slide.active .grid3 .card:nth-child(2) .big-number{animation-delay:.26s}
+.slide.active .grid3 .card:nth-child(3) .big-number{animation-delay:.34s}
+.slide.active .money-panel .amount{animation-delay:.24s}
 
+/* Tương tác nhỏ khi rê chuột hoặc dùng bàn phím */
+.card,.visual-card,.option,.flow span{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover,.visual-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #102a2414}
+.flow span:hover{transform:translateY(-3px);border-color:var(--orange)}
+.option:hover:not(:disabled){transform:translateX(4px)}
+button:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){
+ .slide,.slide.active,.slide.enter-from-right,.slide.enter-from-left,.slide.exit-right,.slide.exit-left,
+ .slide.active *{animation:none!important;transition:none!important;filter:none!important}
+}
 .slide.dark{background:var(--deep);color:#f5f2e9}.slide.green{background:#e7eddf}.slide.paper{background:var(--paper)}
 .slide:after{content:"";position:absolute;right:-130px;top:-180px;width:390px;height:390px;border:1px solid #245b4718;border-radius:50%;pointer-events:none}
 .slide.dark:after{border-color:#c9e27b22}
